@@ -1,0 +1,45 @@
+* ============================================================
+* POWER TB1
+* ============================================================
+
+* Add your extracted netlist here
+.include 'gated_superbuf.inc'
+
+*
+
+VVDD VDD 0 1.8
+VVDDIO VDDIO 0 3.3
+VVDDSTRESS VDDstress 0 1.8
+VVSS VSS 0 0
+
+CLOAD OUT 0 25p
+
+Va0 a0 0 3.3
+Va1 a1 0 0
+
+
+Venout1 en_out1 0 0
+Venout2 en_out2 0 0
+
+
+Venosc en_osc 0 3.3
+
+
+Vstrobe2 strobe2 0 PWL(0n 0 20n 0 30n 3.3 130n 3.3 140n 0 1u 0)
+
+
+Vstrobe1 strobe1 0 PWL(0n 0 170n 0 180n 3.3 280n 3.3 290n 0 1u 0)
+
+.option post=2
+
+.probe tran v(out) v(en_osc) v(strobe1) v(strobe2)
+
+* Measure after all control activity has finished
+.measure tran P_VDD AVG P(VVDD) FROM=400n TO=1u
+.measure tran P_VDDIO AVG P(VVDDIO) FROM=400n TO=1u
+.measure tran P_VDDSTRESS AVG P(VVDDSTRESS) FROM=400n TO=1u
+
+.tran 10p 1u
+
+.end
+

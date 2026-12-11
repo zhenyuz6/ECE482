@@ -1,0 +1,41 @@
+****** PrimeSim HSPICE -- W-2024.09 linux64 (Aug 27 2024 9174816) ******
+Input File: MUX_extracted_function_test.cir
+lic:
+lic: FLEXlm: SDK_14.2
+lic: USER:   zhenyuz6             HOSTNAME: fastx4-34.ews.illinois.edu
+lic: HOSTID: 16ac313b             PID:      462961
+lic: Using FLEXlm license file:
+lic: 27005@synopsys.webstore.illinois.edu
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 14-jul-2027/2026.03
+lic: 1(in_use)/150(total) FLOATING license(s) on SERVER 27005@synopsys.webstore.illinois.edu
+lic:
+
+ init: begin read circuit files, cpu clock= 1.74E+00
+       option post =     2.00
+       option measform =     1.00
+       option measdgt =     8.00
+ init: end read circuit files, cpu clock= 1.82E+00 peak memory=     546 mb
+ init: begin check errors, cpu clock= 1.82E+00
+ init: end check errors, cpu clock= 1.85E+00 peak memory=     546 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 1.85E+00
+       establish matrix -- done, cpu clock= 1.85E+00 peak memory=     546 mb
+       re-order matrix -- done, cpu clock= 1.85E+00 peak memory=     546 mb
+ init: end setup matrix, cpu clock= 1.85E+00 peak memory=     546 mb
+ dcop: begin dcop, cpu clock= 1.85E+00
+ dcop: end dcop, cpu clock= 1.86E+00 peak memory=     546 mb tot_iter=       4
+ output: MUX_function.mt0
+ sweep: tran tran0    begin, stop_t=  4.00E-08 #sweeps=**** cpu clock= 1.86E+00
+ tran: time= 4.0000E-09 tot_iter=     149 conv_iter=      67 cpu clock= 1.86E+00
+ tran: time= 8.0100E-09 tot_iter=     359 conv_iter=     158 cpu clock= 1.87E+00
+ tran: time= 1.2010E-08 tot_iter=     589 conv_iter=     254 cpu clock= 1.88E+00
+ tran: time= 1.6010E-08 tot_iter=     899 conv_iter=     378 cpu clock= 1.90E+00
+ tran: time= 2.0000E-08 tot_iter=    1183 conv_iter=     492 cpu clock= 1.91E+00
+ tran: time= 2.4000E-08 tot_iter=    1424 conv_iter=     592 cpu clock= 1.92E+00
+ tran: time= 2.8000E-08 tot_iter=    1649 conv_iter=     687 cpu clock= 1.93E+00
+ tran: time= 3.2010E-08 tot_iter=    1902 conv_iter=     792 cpu clock= 1.94E+00
+ tran: time= 3.6000E-08 tot_iter=    2150 conv_iter=     893 cpu clock= 1.95E+00
+ tran: time= 4.0000E-08 tot_iter=    2401 conv_iter=     997 cpu clock= 1.96E+00
+ sweep: tran tran0    end, cpu clock= 1.96E+00 peak memory=     546 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

@@ -1,0 +1,50 @@
+// Point Netlist Generated on: Oct  6 17:52:47 2026
+// Generated for: spectre
+// Design Netlist Generated on: Oct  6 17:52:46 2026
+// Design library name: test2
+// Design cell name: AOI321
+// Design view name: schematic
+simulator lang=spectre
+include "ade_e.scs"
+global 0
+include "/class/ece482/sky130/sky130_release_0.1.0/libs/sky130_fd_pr_main/../../models/sky130.lib.spice" section=tt
+
+// Library name: test2
+// Cell name: AOI321
+// View name: schematic
+NM5 (OUT IN6 VSS VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+NM4 (net13 IN5 VSS VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+NM3 (OUT IN4 net13 VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+NM2 (net5 IN3 VSS VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+NM1 (net1 IN2 net5 VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+NM0 (OUT IN1 net1 VSS) nfet_01v8 w=(1.26u) l=150n as=333.9f ad=333.9f \
+        ps=3.05u pd=3.05u m=(1)*(1)
+PM5 (net37 IN6 net28 VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+PM4 (OUT IN5 net37 VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+PM3 (OUT IN4 net37 VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+PM2 (net28 IN3 VDD VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+PM1 (net28 IN2 VDD VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+PM0 (net28 IN1 VDD VDD) pfet_01v8 w=(2.52u) l=150n as=667.8f ad=667.8f \
+        ps=5.57u pd=5.57u m=(1)*(1)
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub
+

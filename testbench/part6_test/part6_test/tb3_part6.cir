@@ -1,0 +1,99 @@
+* ============================================================
+* TB3 - RO B PROGRAMMABLE LOAD
+* Tests a1a0 = 01, 10, 11 in ONE simulation
+* ============================================================
+
+*Add your netlist here
+.include 'chip_tt.inc'
+
+*
+
+CLOAD OUT 0 25p
+
+VVDD VDD 0 1.8
+VVDDIO VDDIO 0 3.3
+VVDDSTRESS VDDstress 0 1.8
+VVSS VSS 0 0
+
+Venout1 en_out1 0 0
+Venout2 en_out2 0 3.3
+
+Venosc en_osc 0 3.3
+
+Vstrobe2 strobe2 0 PWL(0n 0 20n 0 30n 3.3 130n 3.3 140n 0 2400n 0)
+
+
+Va0 a0 0 PWL(0n 3.3 850n 3.3 860n 0 1570n 0 1580n 3.3 2400n 3.3)
+
+Va1 a1 0 PWL(0n 0 850n 0 860n 3.3 2400n 3.3)
+
+
+Vstrobe1 strobe1 0 PWL(0n 0 180n 0 190n 3.3 290n 3.3 300n 0 900n 0 910n 3.3 1010n 3.3 1020n 0 1620n 0 1630n 3.3 1730n 3.3 1740n 0 2400n 0)
+
+.option post=2
+.option measform=1 measdgt=8
+
+.probe tran v(en_osc) v(strobe1) v(strobe2) v(a0) v(a1) v(en_out1) v(en_out2)
+
+* Additional outputs from the NEW extracted netlist.
+.probe tran v(RO_A) v(RO_B) v(RO_C1) v(RO_C2) v(OUT)
+.probe tran v(en_osc_in) v(a0_in) v(a1_in) v(en_out1_in) v(en_out2_in) v(net4) v(net6) v(net5) v(net1)
+* Part 6: raw terminal voltages and named VGS/VDS waveforms.
+* b: xI33\|I115\|I0\|NM0 D=RO_B G=I33\|net26 S=VSS.
+.probe tran v(I33\|net26) v(RO_B) v(VSS)
+.probe tran b_vgs=PAR('v(I33\|net26,VSS)')
+.probe tran b_vds=PAR('v(RO_B,VSS)')
+
+.tran 10p 2400n
+
+* State-specific averages; summarize_mt0.py checks window endpoints.
+* TD sets the start only. Reject endpoints beyond the state end time.
+* RO_A/RO_B: 20 periods. OUT: 2 periods. Threshold: 0.9 V.
+* Keep the original instructor stimuli and .tran unchanged.
+
+* Address a1a0=01; valid endpoints: 350..850 ns.
+.measure tran a01_t0 WHEN v(RO_A)=0.9 TD=350n RISE=1
+.measure tran a01_t20 WHEN v(RO_A)=0.9 TD=350n RISE=21
+.measure tran a01_freq_mhz PARAM='20e-6/(a01_t20-a01_t0)'
+.measure tran b01_t0 WHEN v(RO_B)=0.9 TD=350n RISE=1
+.measure tran b01_t20 WHEN v(RO_B)=0.9 TD=350n RISE=21
+.measure tran b01_period_ns PARAM='(b01_t20-b01_t0)*1e9/20'
+.measure tran b01_freq_mhz PARAM='20e-6/(b01_t20-b01_t0)'
+.measure tran o01_t0 WHEN v(OUT)=0.9 TD=350n RISE=1
+.measure tran o01_t2 WHEN v(OUT)=0.9 TD=350n RISE=3
+.measure tran o01_period_ns PARAM='(o01_t2-o01_t0)*1e9/2'
+.measure tran o01_freq_mhz PARAM='2e-6/(o01_t2-o01_t0)'
+.measure tran r01_ba PARAM='b01_freq_mhz/a01_freq_mhz'
+.measure tran d01_ratio PARAM='o01_period_ns/b01_period_ns'
+
+* Address a1a0=10; valid endpoints: 1070..1570 ns.
+.measure tran a10_t0 WHEN v(RO_A)=0.9 TD=1070n RISE=1
+.measure tran a10_t20 WHEN v(RO_A)=0.9 TD=1070n RISE=21
+.measure tran a10_freq_mhz PARAM='20e-6/(a10_t20-a10_t0)'
+.measure tran b10_t0 WHEN v(RO_B)=0.9 TD=1070n RISE=1
+.measure tran b10_t20 WHEN v(RO_B)=0.9 TD=1070n RISE=21
+.measure tran b10_period_ns PARAM='(b10_t20-b10_t0)*1e9/20'
+.measure tran b10_freq_mhz PARAM='20e-6/(b10_t20-b10_t0)'
+.measure tran o10_t0 WHEN v(OUT)=0.9 TD=1070n RISE=1
+.measure tran o10_t2 WHEN v(OUT)=0.9 TD=1070n RISE=3
+.measure tran o10_period_ns PARAM='(o10_t2-o10_t0)*1e9/2'
+.measure tran o10_freq_mhz PARAM='2e-6/(o10_t2-o10_t0)'
+.measure tran r10_ba PARAM='b10_freq_mhz/a10_freq_mhz'
+.measure tran d10_ratio PARAM='o10_period_ns/b10_period_ns'
+
+* Address a1a0=11; valid endpoints: 1790..2400 ns.
+.measure tran a11_t0 WHEN v(RO_A)=0.9 TD=1790n RISE=1
+.measure tran a11_t20 WHEN v(RO_A)=0.9 TD=1790n RISE=21
+.measure tran a11_freq_mhz PARAM='20e-6/(a11_t20-a11_t0)'
+.measure tran b11_t0 WHEN v(RO_B)=0.9 TD=1790n RISE=1
+.measure tran b11_t20 WHEN v(RO_B)=0.9 TD=1790n RISE=21
+.measure tran b11_period_ns PARAM='(b11_t20-b11_t0)*1e9/20'
+.measure tran b11_freq_mhz PARAM='20e-6/(b11_t20-b11_t0)'
+.measure tran o11_t0 WHEN v(OUT)=0.9 TD=1790n RISE=1
+.measure tran o11_t2 WHEN v(OUT)=0.9 TD=1790n RISE=3
+.measure tran o11_period_ns PARAM='(o11_t2-o11_t0)*1e9/2'
+.measure tran o11_freq_mhz PARAM='2e-6/(o11_t2-o11_t0)'
+.measure tran r11_ba PARAM='b11_freq_mhz/a11_freq_mhz'
+.measure tran d11_ratio PARAM='o11_period_ns/b11_period_ns'
+
+.end

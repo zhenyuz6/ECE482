@@ -1,0 +1,5 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='W-2024.09 linux64' PARAM_COUNT=0
+$OPTION MEASFORM=1
+.TITLE '* mux extracted c-only: four selection states functional test'
+y00 y01_high y01_low y10_low y10_high y11_high y11_low temper alter#
+-1.8004192e-07    1.77220101 -3.3860148e-06 -2.1853854e-06    1.77390456    1.75772659  7.8534095e-07   25.00000000 1

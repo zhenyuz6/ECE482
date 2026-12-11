@@ -1,0 +1,23 @@
+# Cadence lock files
+*.cdslck*
+
+# NFS temporary files
+.nfs*
+
+# Editor settings
+.vscode/
+
+# macOS metadata
+.DS_Store
+
+# there may be other files we should ignore as this project evolves...
+
+# weird temp cadence directory
+.cadence
+
+# log files
+*.log.*
+
+# av_extracted & maestro
+/*/av_extracted
+/*/maestro

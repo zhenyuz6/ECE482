@@ -1,0 +1,42 @@
+* ============================================================
+* TB5 - SHUTDOWN / RESTART / OUTPUT-SELECT REGISTER HOLD
+* ============================================================
+
+*Add your netlist here
+.include 'chip_tt.inc'
+
+*
+
+
+CLOAD OUT 0 25p
+
+VVDD VDD 0 1.8
+VVDDIO VDDIO 0 3.3
+VVDDSTRESS VDDstress 0 1.8
+VVSS VSS 0 0
+
+Va0 a0 0 3.3
+Va1 a1 0 0
+
+Venout1 en_out1 0 3.3
+
+Venout2 en_out2 0 PWL(0n 3.3 950n 3.3 960n 0 1800n 0)
+
+Vstrobe2 strobe2 0 PWL(0n 0 20n 0 30n 3.3 130n 3.3 140n 0 1800n 0)
+
+
+Venosc en_osc 0 PWL(0n 3.3 700n 3.3 710n 0 1050n 0 1060n 3.3 1800n 3.3)
+
+Vstrobe1 strobe1 0 PWL(0n 0 180n 0 190n 3.3 290n 3.3 300n 0 760n 0 770n 3.3 870n 3.3 880n 0 1120n 0 1130n 3.3 1230n 3.3 1240n 0 1800n 0)
+
+.option post=2
+.option measform=1 measdgt=8
+
+.probe tran v(en_osc) v(strobe1) v(strobe2) v(a0) v(a1) v(en_out1) v(en_out2)
+
+* Additional outputs from the NEW extracted netlist.
+.probe tran v(RO_A) v(RO_B) v(RO_C1) v(RO_C2) v(OUT)
+.probe tran v(en_osc_in) v(a0_in) v(a1_in) v(en_out1_in) v(en_out2_in) v(net4) v(net6) v(net5) v(net1)
+.tran 10p 1800n
+
+.end

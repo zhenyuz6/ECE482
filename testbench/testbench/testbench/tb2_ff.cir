@@ -1,0 +1,55 @@
+* ============================================================
+* TB2 - RO A
+* ============================================================
+
+*Add your netlist here
+.include 'chip_ff.inc'
+
+*
+
+CLOAD OUT 0 25p
+
+VVDD VDD 0 1.8
+VVDDIO VDDIO 0 3.3
+VVDDSTRESS VDDstress 0 1.8
+VVSS VSS 0 0
+
+Va0 a0 0 3.3
+Va1 a1 0 0
+
+Venout1 en_out1 0 3.3
+Venout2 en_out2 0 0
+
+Venosc en_osc 0 3.3
+
+Vstrobe2 strobe2 0 PWL(0n 0 20n 0 30n 3.3 130n 3.3 140n 0 500n 0)
+Vstrobe1 strobe1 0 PWL(0n 0 170n 0 180n 3.3 280n 3.3 290n 0 500n 0)
+
+.option post=2
+.option measform=1 measdgt=8
+
+.probe tran v(en_osc) v(strobe1) v(strobe2) v(en_out1) v(en_out2) v(a0) v(a1)
+
+* Additional outputs from the NEW extracted netlist.
+.probe tran v(RO_A) v(RO_B) v(RO_C1) v(RO_C2) v(OUT)
+.probe tran v(en_osc_in) v(a0_in) v(a1_in) v(en_out1_in) v(en_out2_in) v(net4) v(net6) v(net5) v(net1)
+.tran 10p 800n
+
+* Stable-state frequency measurements: real RO_A observation pin.
+* RO A: first to 101st 0.9-V rising crossing after 400 ns = 100 periods.
+.measure tran roa_span_s
++ TRIG v(RO_A) VAL=0.9 TD=400n RISE=1
++ TARG v(RO_A) VAL=0.9 TD=400n RISE=101
+.measure tran roa_period_s PARAM='roa_span_s/100'
+.measure tran roa_period_ns PARAM='roa_period_s*1e9'
+.measure tran roa_freq_mhz PARAM='1e-6/roa_period_s'
+* OUT: first to sixth rising crossing after 400 ns = 5 periods.
+.measure tran out_span_s
++ TRIG v(OUT) VAL=0.9 TD=400n RISE=1
++ TARG v(OUT) VAL=0.9 TD=400n RISE=6
+.measure tran out_period_s PARAM='out_span_s/5'
+.measure tran out_period_ns PARAM='out_period_s*1e9'
+.measure tran out_freq_mhz PARAM='1e-6/out_period_s'
+.measure tran div_ratio PARAM='out_period_s/roa_period_s'
+
+.end

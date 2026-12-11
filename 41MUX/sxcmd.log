@@ -1,0 +1,33 @@
+### WaveView ADV log file, revision W-2024.09 (build Aug 29, ) ###
+### created at 21:50:41 on Wed Nov 18 2026 (Linux AMD64) ###
+### Host Name: fastx4-34.ews.illinois.edu   User ID: zhenyuz6   PID: 463884   ###
+wv_start_log
+# (0) running in waveview only mode
+# (0) SW_SX_PERL_LIB defined
+# (0) SW_SX_TCL_LIB defined
+# (0) HOME defined
+wv_select_window {WaveView} 
+wv_move_window {WaveView} {} 0 32
+wv_move_window {WaveView} {} 145 32
+wv_press_tool_button {WaveView} {} {OpenWaveform0} 
+wv_select_dialog {FileDialog} 
+wv_move_scrollbar {FileDialog} {} {FileList.HScrollBar} {158}
+wv_select_list_item {FileDialog} {} {FileList} {MUX_function.tr0} 12
+wv_press_button {FileDialog} {} {Ok} 
+wv_expand_tree_item {WaveView} {} {hierview} {D0:MUX_function.tr0(0)} {+sep=@}
+wv_select_tree_item {WaveView} {} {hierview} {D0:MUX_function.tr0(0)@toplevel(0)} {0} {+sep=@}
+wv_select_list_item {WaveView} {} {sigview} {v(s1)} 18
+wv_dclick_list_item {WaveView} {} {sigview} {v(s1)} 18
+wv_select_list_item {WaveView} {} {sigview} {v(s0)} 17
+wv_dclick_list_item {WaveView} {} {sigview} {v(s0)} 17
+wv_select_list_item {WaveView} {} {sigview} {v(i1)} 10
+wv_dclick_list_item {WaveView} {} {sigview} {v(i1)} 10
+wv_select_list_item {WaveView} {} {sigview} {v(i2)} 11
+wv_dclick_list_item {WaveView} {} {sigview} {v(i2)} 11
+wv_select_list_item {WaveView} {} {sigview} {v(i3)} 12
+wv_dclick_list_item {WaveView} {} {sigview} {v(i3)} 12
+wv_select_list_item {WaveView} {} {sigview} {v(y)} 21
+wv_dclick_list_item {WaveView} {} {sigview} {v(y)} 21
+wv_close_window {WaveView} 
+wv_select_dialog {Confirmation} 
+#wv_press_button {Confirmation} {} {Ok} 

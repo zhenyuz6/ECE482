@@ -1,0 +1,82 @@
+* MUX extracted C-only: four selection states functional test
+* Circuit below is the user's 41MUX/MUX/av_extracted netlist.
+* Extracted devices, geometry parameters and capacitances are preserved.
+* Added stimulus is an illustrative functional test, not a project timing spec.
+* No additional output capacitor is added; load is the extracted circuit itself.
+
+.lib '/class/ece482/sky130/sky130_release_0.1.0/models/sky130.lib.spice' tt
+.option post=2 measform=1 measdgt=8
+.temp 25
+
+* Design library name: 41MUX
+* Design cell name: MUX
+* Design view name: av_extracted
+* View type: maskLayout
+xPM6 net2 S0 VDD VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM3 net13 net2 I3 VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM2 net13 S0 I2 VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM1 net1 net2 I1 VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM0 net1 S0 I0 VDD pfet_01v8 w=960n l=1.5e-07 as=268.8f ad=153.6f ps=4.4u pd=2.24u nrd=41.6667m nrs=72.9167m m=1
+xPM7 net34 S1 VDD VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM5 Y net34 net13 VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+xPM4 Y S1 net1 VDD pfet_01v8 w=550n l=1.5e-07 as=145.75f ad=145.75f ps=1.63u pd=1.63u m=1
+C1 I0 VSS 7.75793e-16
+C2 I1 VSS 7.91818e-16
+C3 I2 VSS 7.82032e-16
+C4 I3 VSS 8.09221e-16
+C5 S0 VSS 7.75075e-15
+C6 S1 VSS 6.97998e-15
+C7 VDD VSS 4.17582e-14
+C8 Y VSS 3.84169e-15
+C9 net2 VSS 6.1914e-15
+C10 net34 VSS 7.36549e-15
+C11 net13 VSS 5.36444e-15
+C12 net1 VSS 5.15033e-15
+xNM6 net2 S0 VSS VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM3 I3 S0 net13 VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM2 I2 net2 net13 VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM1 I1 S0 net1 VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM0 I0 net2 net1 VSS nfet_01v8 w=480n l=1.5e-07 as=134.4f ad=76.8f ps=2.48u pd=1.28u nrd=83.3333m nrs=145.833m m=1
+xNM7 net34 S1 VSS VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM5 net13 S1 Y VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+xNM4 net1 net34 Y VSS nfet_01v8 w=420n l=1.5e-07 as=111.3f ad=111.3f ps=1.37u pd=1.37u m=1
+
+* Supplies
+VSUPPLY VDD 0 DC 1.8
+VGND VSS 0 DC 0
+
+* I0 is the grounded input for project address 00.
+VI0 I0 VSS DC 0
+
+* Distinct example data waveforms: periods 2 ns, 4 ns, 8 ns.
+* All data and select edge times below are testbench choices.
+VI1 I1 VSS PULSE(0 1.8 1n 20p 20p 980p 2n)
+VI2 I2 VSS PULSE(0 1.8 2n 20p 20p 1.98n 4n)
+VI3 I3 VSS PULSE(0 1.8 4n 20p 20p 3.98n 8n)
+
+* Select windows, after each 20 ps transition has settled:
+*   0-10 ns:  S1S0=00, select I0
+*  10-20 ns:  S1S0=01, select I1
+*  20-30 ns:  S1S0=10, select I2
+*  30-40 ns:  S1S0=11, select I3
+VS0 S0 VSS PWL(0 0 10n 0 10.02n 1.8 20n 1.8 20.02n 0
++ 30n 0 30.02n 1.8 40n 1.8)
+VS1 S1 VSS PWL(0 0 20n 0 20.02n 1.8 40n 1.8)
+
+.tran 1p 40n
+.probe tran v(I0) v(I1) v(I2) v(I3) v(S0) v(S1) v(Y)
++ v(net2) v(net34) v(net1) v(net13)
+
+* Steady-level samples, away from input/select transitions.
+* Expected approximate voltages: 0, 1.8, 0, 0, 1.8, 1.8, 0.
+.measure tran y00      FIND v(Y) AT=5n
+.measure tran y01_high FIND v(Y) AT=11.5n
+.measure tran y01_low  FIND v(Y) AT=12.5n
+.measure tran y10_low  FIND v(Y) AT=21.5n
+.measure tran y10_high FIND v(Y) AT=22.5n
+.measure tran y11_high FIND v(Y) AT=30.5n
+.measure tran y11_low  FIND v(Y) AT=34.5n
+
+.end
+
+

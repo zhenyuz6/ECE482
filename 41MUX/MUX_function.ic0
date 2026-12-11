@@ -1,0 +1,26 @@
+* "simulator" "PrimeSim HSPICE"
+* "version" "W-2024.09 linux64"
+* "format" "HSP"
+* "rundate" "21:49:38 11/18/2026 "
+* "netlist" "MUX_extracted_function_test.cir "
+* "runtitle" "* mux extracted c-only: four selection states functional test"
+* time =    0.            
+* temperature =   25.0000        
+*** BEGIN: Saved Operating Point ***                     
+.option 
++ gmindc=   1.0000p       
+.nodeset
++ i0 =   0.            
++ i1 =   0.            
++ i2 =   0.            
++ i3 =   0.            
++ net1 =  17.5161n       
++ net13 =  14.5771n       
++ net2 =   1.8000        
++ net34 =   1.8000        
++ s0 =   0.            
++ s1 =   0.            
++ vdd =   1.8000        
++ vss =   0.            
++ y =  26.4789n       
+***   END: Saved Operating Point ***                     
